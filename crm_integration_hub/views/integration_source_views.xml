@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_integration_source_list" model="ir.ui.view">
+        <field name="name">crm.integration.source.list</field>
+        <field name="model">crm.integration.source</field>
+        <field name="arch" type="xml">
+            <list string="Integration Sources">
+                <field name="name"/>
+                <field name="service_user_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="event_count"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_crm_integration_source_form" model="ir.ui.view">
+        <field name="name">crm.integration.source.form</field>
+        <field name="model">crm.integration.source</field>
+        <field name="arch" type="xml">
+            <form string="Integration Source">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                        <field name="service_user_id" options="{'no_create': True}"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="event_count"/>
+                    </group>
+                    <button name="action_view_events" type="object" string="View Events" class="btn-secondary"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_crm_integration_source" model="ir.actions.act_window">
+        <field name="name">Integration Sources</field>
+        <field name="res_model">crm.integration.source</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

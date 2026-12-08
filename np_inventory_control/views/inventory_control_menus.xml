@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_np_inventory_control" name="Inventory Control" parent="stock.menu_stock_root" sequence="80" groups="np_inventory_control.group_inventory_control_user"/>
+    <menuitem id="menu_np_inventory_adjustment_requests" name="Adjustment Requests" parent="menu_np_inventory_control" action="action_np_inventory_adjustment" sequence="10" groups="np_inventory_control.group_inventory_control_user"/>
+</odoo>

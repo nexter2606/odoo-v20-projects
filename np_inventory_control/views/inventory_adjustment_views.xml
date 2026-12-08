@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_np_inventory_adjustment_list" model="ir.ui.view">
+        <field name="name">np.inventory.adjustment.list</field>
+        <field name="model">np.inventory.adjustment</field>
+        <field name="arch" type="xml">
+            <list string="Inventory Adjustment Requests" create="1" delete="0">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="lot_id" optional="hide"/>
+                <field name="package_id" optional="hide"/>
+                <field name="owner_id" optional="hide"/>
+                <field name="counted_quantity"/>
+                <field name="difference" optional="show"/>
+                <field name="requester_id"/>
+                <field name="submitted_at" optional="hide"/>
+                <field name="reviewer_id" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'applied'" decoration-danger="state == 'rejected'" decoration-warning="state == 'submitted'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_np_inventory_adjustment_search" model="ir.ui.view">
+        <field name="name">np.inventory.adjustment.search</field>
+        <field name="model">np.inventory.adjustment</field>
+        <field name="arch" type="xml">
+            <search string="Inventory Adjustment Requests">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="requester_id"/>
+                <filter name="to_review" string="Waiting for Approval" domain="[('state', '=', 'submitted')]"/>
+                <filter name="applied" string="Applied" domain="[('state', '=', 'applied')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}"/>
+                    <filter name="group_requester" string="Requester" context="{'group_by': 'requester_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_np_inventory_adjustment_form" model="ir.ui.view">
+        <field name="name">np.inventory.adjustment.form</field>
+        <field name="model">np.inventory.adjustment</field>
+        <field name="arch" type="xml">
+            <form string="Inventory Adjustment Request" create="1" delete="0">
+                <header>
+                    <button name="action_submit" type="object" string="Submit for Approval" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve and Apply" class="btn-primary" groups="np_inventory_control.group_inventory_control_manager" invisible="state != 'submitted'"/>
+                    <button name="action_reject" type="object" string="Reject" groups="np_inventory_control.group_inventory_control_manager" invisible="state != 'submitted'"/>
+                    <button name="action_cancel" type="object" string="Cancel Request" invisible="state not in ['draft', 'submitted']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,applied,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="quant_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="product_id"/>
+                            <field name="location_id"/>
+                            <field name="lot_id" invisible="not lot_id"/>
+                            <field name="package_id" invisible="not package_id"/>
+                            <field name="owner_id" invisible="not owner_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="counted_quantity" readonly="state != 'draft'"/>
+                            <field name="expected_quantity" invisible="state == 'draft'"/>
+                            <field name="difference" invisible="state == 'draft'"/>
+                            <field name="requester_id"/>
+                            <field name="submitted_at" invisible="not submitted_at"/>
+                            <field name="reviewer_id" invisible="not reviewer_id"/>
+                            <field name="reviewed_at" invisible="not reviewed_at"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason" readonly="state != 'draft'"/>
+                        <field name="review_note" groups="np_inventory_control.group_inventory_control_manager" readonly="state != 'submitted'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_np_inventory_adjustment" model="ir.actions.act_window">
+        <field name="name">Adjustment Requests</field>
+        <field name="res_model">np.inventory.adjustment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_np_inventory_adjustment_search"/>
+    </record>
+</odoo>

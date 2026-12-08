@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_np_inventory_adjustment_user,np.inventory.adjustment user,model_np_inventory_adjustment,group_inventory_control_user,1,1,1,0
+access_np_inventory_adjustment_manager,np.inventory.adjustment manager,model_np_inventory_adjustment,group_inventory_control_manager,1,1,1,0

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_integration_source_user,crm.integration.source user,model_crm_integration_source,group_integration_user,1,0,0,0
+access_crm_integration_event_user,crm.integration.event user,model_crm_integration_event,group_integration_user,1,0,0,0
+access_crm_integration_source_manager,crm.integration.source manager,model_crm_integration_source,group_integration_manager,1,1,1,1
+access_crm_integration_event_manager,crm.integration.event manager,model_crm_integration_event,group_integration_manager,1,1,1,1

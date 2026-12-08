@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_np_ops_alert_list" model="ir.ui.view">
+        <field name="name">np.ops.alert.list</field>
+        <field name="model">np.ops.alert</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="severity == '3' and state != 'resolved'" decoration-muted="state == 'resolved'">
+                <field name="name" />
+                <field name="alert_type" />
+                <field name="severity" widget="badge" />
+                <field name="state" widget="badge" />
+                <field name="failed_mail_count" />
+                <field name="last_seen_at" />
+                <field name="acknowledged_by" optional="hide" />
+            </list>
+        </field>
+    </record>
+    <record id="view_np_ops_alert_search" model="ir.ui.view">
+        <field name="name">np.ops.alert.search</field>
+        <field name="model">np.ops.alert</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="source_key" />
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]" />
+                <filter name="acknowledged" string="Acknowledged" domain="[('state', '=', 'acknowledged')]" />
+                <filter name="resolved" string="Resolved" domain="[('state', '=', 'resolved')]" />
+                <filter name="cron" string="Scheduled Actions" domain="[('alert_type', '=', 'cron')]" />
+                <filter name="email" string="Outgoing Email" domain="[('alert_type', '=', 'mail')]" />
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}" />
+                    <filter name="group_type" string="Source Type" context="{'group_by': 'alert_type'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_np_ops_alert_form" model="ir.ui.view">
+        <field name="name">np.ops.alert.form</field>
+        <field name="model">np.ops.alert</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_acknowledge" type="object" string="Acknowledge" class="btn-primary" invisible="state != 'open'" />
+                    <button name="action_resolve" type="object" string="Resolve" invisible="state == 'resolved'" />
+                    <button name="action_open_source" type="object" string="Open Source" groups="base.group_system" />
+                    <field name="state" widget="statusbar" statusbar_visible="open,acknowledged,resolved" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="alert_type" />
+                            <field name="severity" />
+                            <field name="source_key" />
+                        </group>
+                        <group>
+                            <field name="cron_id" invisible="alert_type != 'cron'" />
+                            <field name="failed_mail_count" invisible="alert_type != 'mail'" />
+                            <field name="detected_at" />
+                            <field name="last_seen_at" />
+                            <field name="resolved_at" />
+                        </group>
+                    </group>
+                    <group string="Monitoring Details">
+                        <field name="details" nolabel="1" />
+                    </group>
+                    <group string="Acknowledgement">
+                        <field name="acknowledged_by" />
+                        <field name="acknowledged_at" />
+                        <field name="operator_note" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_np_ops_alerts" model="ir.actions.act_window">
+        <field name="name">Operations Alerts</field>
+        <field name="res_model">np.ops.alert</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_np_ops_alert_search" />
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_np_email_lead_routes" name="Email Lead Routes" parent="crm.crm_menu_root" action="action_np_email_lead_route" sequence="90" groups="np_email_lead_router.group_email_lead_router_manager"/>
+</odoo>
